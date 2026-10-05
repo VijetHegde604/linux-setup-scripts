@@ -52,7 +52,8 @@ install_vicinae() {
 
     if ! command -v vicinae &> /dev/null; then
         echo "Installing Vicinae..."
-        curl -fsSL https://vicinae.com/install | bash
+	sudo dnf copr enable quadratech188/vicinae
+	sudo dnf install vicinae
     else
         echo "Vicinae is already installed. Skipping."
     fi
@@ -78,13 +79,6 @@ setup_flatpaks() {
         sudo flatpak install -y flathub org.jellyfin.JellyfinDesktop
     else
         echo "Jellyfin Desktop is already installed. Skipping."
-    fi
-
-    if ! flatpak list | grep -q "it.mijorus.gearlever"; then
-        echo "Installing Gear Lever..."
-        sudo flatpak install -y flathub it.mijorus.gearlever
-    else
-        echo "Gear Lever is already installed. Skipping."
     fi
 }
 
@@ -304,9 +298,24 @@ install_starship() {
     fi
 }
 
+install_helium() {
+    echo "Checking for helium browser"
+    if ! command -v helium &> /dev/null; then
+	echo "Installing helium browser"
+
+	sudo dnf copr enable imput/helium
+	sudo dnf install helium-bin
+
+	echo "Installed helium browser"
+    else
+	echo "Helium browser already installed. Skipping."
+    fi
+}
+
 main() {
     install_packages
     install_vicinae
+    install_helium
     setup_flatpaks
     install_lazygit
     install_danklinux
