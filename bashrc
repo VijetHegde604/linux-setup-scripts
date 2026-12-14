@@ -35,7 +35,11 @@ alias stop-docker='sudo systemctl stop docker && sudo systemctl stop docker.sock
 eval "$(starship init bash)"
 
 # Mise
-eval "$(/home/vijeth/.local/bin/mise activate bash)"
+if [[ -x "$HOME/.local/bin/mise" ]]; then
+    eval "$("$HOME/.local/bin/mise" activate bash)"
+elif command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate bash)"
+fi
 
 # zoxide
 eval "$(zoxide init bash)"
