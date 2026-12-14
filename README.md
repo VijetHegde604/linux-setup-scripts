@@ -58,27 +58,27 @@ linux-setup-scripts/
 
 ### Arch Linux — `arch-setup.sh`
 
-The Arch script contains functions for:
+The Arch script is also intended for CachyOS. It performs a full `pacman -Syu`, installs the equivalent repository packages for the Fedora workstation setup, and configures:
 
-- System updates with `pacman`
-- Base workstation packages
-- Bluetooth and package-cache services
-- India-focused Pacman mirrors via `reflector`
-- `paru` installation
-- Selected AUR packages
-- `mise`
-- Starship
-- Bash configuration
-- The custom web-app launcher
-- An 80% battery charge threshold when supported
+- Native Arch packages for common CLI, desktop, audio, font, and development tools
+- `paru`, then Vicinae, Helium, and the Git libsecret credential helper from the AUR
+- mise through its upstream installer
+- Flatpak/Flathub and Jellyfin Desktop
+- Nix through the Arch repositories
+- DankLinux and the author's Chezmoi dotfiles
+- Bluetooth, package-cache, power-profile, and Tailscale services
+- Optional greetd autologin to Niri (requires confirmation because it replaces the display manager)
+- Plymouth, including initramfs integration; bootloader arguments may need to be added manually on Limine systems
+- An 80% battery charge threshold when the hardware exposes a supported sysfs control
+- Starship, the repository Bash configuration, and the custom web-app helper
 
-The current `main()` intentionally has the package/mirror/service/AUR stages commented out. The active flow configures `mise`, Starship, Bash, the web-app helper, battery charging, and cleanup.
+The previous Snapper/Limine integration and Bruno AUR packages are offered as a separate opt-in. The script does not change Arch/CachyOS mirror configuration. It backs up existing Starship, Bash, greetd, Plymouth, and mkinitcpio configuration where applicable.
 
 ```bash
 ./arch-setup.sh
 ```
 
-The script assumes an Arch system with `sudo`, systemd, and the normal package-management tooling.
+The script requires an Arch-based system with `sudo`, systemd, an interactive terminal, and internet access. Review AUR build prompts and all warnings before rebooting. AUR packages and upstream installers execute third-party code; inspect them if that is a concern.
 
 ### Fedora — `fedora-setup.sh`
 
@@ -109,6 +109,8 @@ It also integrates the author's Chezmoi dotfiles repository.
 ```
 
 **Important:** the script changes the login manager by configuring `greetd` to start `niri-session`. Review this before running it on an existing desktop installation.
+
+The Arch/CachyOS migration lives in `arch-setup.sh`; the Fedora script is kept separate and is not changed by the Arch setup.
 
 ## Standalone Utilities
 
@@ -386,7 +388,7 @@ Requirements:
 
 | Component | Main requirements |
 |---|---|
-| `arch-setup.sh` | Arch Linux, `sudo`, pacman, systemd |
+| `arch-setup.sh` | Arch Linux/CachyOS, `sudo`, pacman, systemd, internet |
 | `fedora-setup.sh` | Fedora, `sudo`, dnf, systemd |
 | `change-dns.sh` | NetworkManager, `nmcli`, `ip`, `sudo` |
 | `create-webapp.sh` | Bash, XDG tools, `curl`, compatible browser |
@@ -417,13 +419,12 @@ Pay particular attention to:
 
 The repository contains personal-machine assumptions such as:
 
-- `/home/vijeth`
 - `BAT0`
 - `eDP-1`
 - `1920x1200`
 - 125% display scaling
 - Specific applications such as Ghostty and DMS
-- India-specific Arch mirror configuration
+- An India-focused mirror configuration in the older Arch setup
 
 These should be reviewed before reuse.
 
